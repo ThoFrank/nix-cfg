@@ -39,7 +39,10 @@
   networking.hostName = "P14s"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
   services.fprintd.enable = true;
-  services.udev.extraRules = (builtins.readFile ./69-probe-rs.rules);
+  services.udev.extraRules =
+    (builtins.readFile ./69-probe-rs.rules)
+    + "\n"
+    + (builtins.readFile "${pkgs.segger-jlink}/lib/udev/rules.d/99-jlink.rules");
   users.groups.plugdev = {};
   hardware.intelgpu.driver = "xe";
 
@@ -150,9 +153,18 @@
     gnome-tweaks
     wl-clipboard
     can-utils
-    teams-for-linux
     savvycan
+    segger-jlink
+    (segger-ozone.overrideAttrs (old: {
+      # J-Link loads libudev dynamically when discovering USB probes.
+      appendRunpaths = (old.appendRunpaths or []) ++ [ "${lib.getLib udev}/lib" ];
+    }))
   ];
+
+  nixpkgs.config.permittedInsecurePackages = [
+    "segger-jlink-qt4-874"
+  ];
+  nixpkgs.config.segger-jlink.acceptLicense = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
