@@ -134,6 +134,9 @@
     ];
   };
 
+  # Netbird VPN
+  services.netbird.enable = true;
+
   # Install firefox.
   programs.firefox.enable = true;
   programs.zsh.enable = true;
