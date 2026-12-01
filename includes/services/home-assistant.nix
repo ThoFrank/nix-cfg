@@ -62,8 +62,19 @@
         legacy_api = false;
         legacy_availability_payload = false;
         # transmit_power = 20;
+        enable_external_js = true;
       };
       device_options.legacy = false;
+      external_converters =
+        let
+          src = pkgs.fetchFromGitHub {
+            owner = "StuckAtPrototype";
+            repo = "AirCube";
+            rev = "Release_v2.0.7";
+            hash = "sha256-d5oFRQnbgA6hpdNxz2mG62+Xf5EygQSpbOP/IQyJkSU=";
+          };
+        in
+        [(src + "/z2m/aircube.mjs")];
     };
   };
   services.mosquitto = {
