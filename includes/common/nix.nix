@@ -3,7 +3,7 @@
 {
   nix = {
     # gc.automatic = true;
-    settings.auto-optimise-store = !pkgs.stdenv.isDarwin;
+    settings.auto-optimise-store = !pkgs.stdenv.hostPlatform.isDarwin;
     package = pkgs.nixVersions.stable;
     extraOptions = ''
       experimental-features = nix-command flakes pipe-operators

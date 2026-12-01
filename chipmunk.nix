@@ -5,13 +5,17 @@
 , dpkg
 , zlib
 , openssl
-, xorg
 , gtk3
 , glib
 , nss
 , nspr
 , mesa
 , alsa-lib
+, libX11
+, libXext
+, libXrandr
+, libXrender
+, libxcb
 , ...
 }:
 
@@ -38,11 +42,11 @@ stdenv.mkDerivation rec {
     nspr
     mesa
     alsa-lib
-    xorg.libX11
-    xorg.libXext
-    xorg.libXrandr
-    xorg.libXrender
-    xorg.libxcb
+    libX11
+    libXext
+    libXrandr
+    libXrender
+    libxcb
   ];
 
   unpackPhase = ''

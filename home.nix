@@ -2,7 +2,7 @@ vars: { config, pkgs, lib, osConfig ? null, ... }:
 
 let
   onePasswordEnabled =
-    !pkgs.stdenv.isLinux
+    !pkgs.stdenv.hostPlatform.isLinux
     || (osConfig != null && osConfig ? programs._1password && osConfig.programs._1password.enable);
 in
 {
@@ -40,7 +40,7 @@ in
 
     pkgs.nerd-fonts.comic-shanns-mono
   ]
-  ++ lib.optionals (pkgs.stdenv.isLinux)
+  ++ lib.optionals (pkgs.stdenv.hostPlatform.isLinux)
     [
       # linux only
       pkgs.spotify
@@ -48,7 +48,7 @@ in
       pkgs.libreoffice
       (pkgs.callPackage ./chipmunk.nix {})
     ]
-  ++ lib.optionals (pkgs.stdenv.isDarwin) [
+  ++ lib.optionals (pkgs.stdenv.hostPlatform.isDarwin) [
     # darwin only
     pkgs.mas
     pkgs.libiconv
@@ -61,7 +61,7 @@ in
     enable = true;
     enableDefaultConfig = false;
     settings = {
-      "*" = if (pkgs.stdenv.isDarwin) then {
+      "*" = if (pkgs.stdenv.hostPlatform.isDarwin) then {
         identityAgent = "\"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock\"";
       } else {
         identityAgent = "~/.1password/agent.sock";
@@ -119,7 +119,7 @@ in
     } // lib.optionalAttrs onePasswordEnabled {
       gpg = {
         format = "ssh";
-        ssh.program = if pkgs.stdenv.isLinux then "/run/current-system/sw/bin/op-ssh-sign" else "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
+        ssh.program = if pkgs.stdenv.hostPlatform.isLinux then "/run/current-system/sw/bin/op-ssh-sign" else "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
       };
       commit.gpgsign = true;
     };
@@ -222,7 +222,7 @@ in
   };
   programs.ghostty = {
     enable = true;
-    package = lib.mkIf pkgs.stdenv.isDarwin pkgs.ghostty-bin;
+    package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin pkgs.ghostty-bin;
     settings = {
       font-family = "ComicShannsMono Nerd Font";
       macos-option-as-alt = "left";

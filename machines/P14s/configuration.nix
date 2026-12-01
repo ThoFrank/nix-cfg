@@ -21,8 +21,6 @@
     enable = true;
     theme = "bgrt";
   };
-  boot.initrd.systemd.enable = true;
-  boot.initrd.verbose = false;
 
   # Suppress routine messages; press Esc in Plymouth to see boot details.
   boot.consoleLogLevel = 3;
@@ -165,7 +163,7 @@
   ];
 
   nixpkgs.config.permittedInsecurePackages = [
-    "segger-jlink-qt4-874"
+    "segger-jlink-qt4-970"
   ];
   nixpkgs.config.segger-jlink.acceptLicense = true;
 
