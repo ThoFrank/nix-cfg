@@ -10,9 +10,6 @@
     home = "/mnt/tank/services/nextcloud/nextcloud";
     phpOptions."opcache.interned_strings_buffer" = "16";
     config = {
-      adminuser = "admin";
-      adminpassFile = "/.secret/nextcloud.admin.pass";
-
       # db
       dbtype = "mysql";
       dbuser = "nextcloud";
