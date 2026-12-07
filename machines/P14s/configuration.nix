@@ -129,6 +129,7 @@
     packages = with pkgs; [
     #  thunderbird
       slack
+      kicad
     ];
   };
 
