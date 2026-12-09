@@ -125,7 +125,7 @@
   users.users.thomas = {
     isNormalUser = true;
     description = "Thomas Frank";
-    extraGroups = [ "networkmanager" "wheel" "dialout" "plugdev" ];
+    extraGroups = [ "networkmanager" "wheel" "dialout" "plugdev" "docker" ];
     packages = with pkgs; [
     #  thunderbird
       slack
@@ -186,6 +186,10 @@
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   networking.firewall.enable = false;
+
+  virtualisation.docker = {
+    enable = true;
+  };
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
