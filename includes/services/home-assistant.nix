@@ -6,7 +6,6 @@
     package = pkgs.unstable.home-assistant;
     config = {
       default_config = {};
-      http = {server_port = 8123;};
       zha = {
         zigpy_config = {
           ikea_provider = true;
@@ -95,7 +94,8 @@
     ];
   };
   networking.firewall.allowedTCPPorts = [
-    config.services.home-assistant.config.http.server_port
+    # config.services.home-assistant.config.http.server_port
+    8123
     config.services.home-assistant.config.homekit.port
     config.services.zigbee2mqtt.settings.frontend.port
     1400 # Sonos push updates
